@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Writoverd - لوحة التحكم الإدارية">
+    <title>Writoverd - لوحة التحكم الإدارية</title>
+    <link rel="icon" type="image/png" href="images/سءسء.png">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-chart-line"></i> لوحة التحكم</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#projects" class="menu-link active" data-section="projects"><i class="fas fa-briefcase"></i> المشاريع</a></li>
+                <li><a href="#clients" class="menu-link" data-section="clients"><i class="fas fa-users"></i> العملاء</a></li>
+                <li><a href="#services" class="menu-link" data-section="services"><i class="fas fa-cogs"></i> الخدمات</a></li>
+                <li><a href="#statistics" class="menu-link" data-section="statistics"><i class="fas fa-chart-bar"></i> الإحصائيات</a></li>
+                <li><a href="#settings" class="menu-link" data-section="settings"><i class="fas fa-sliders-h"></i> الإعدادات</a></li>
+                <li><a href="#" class="menu-link" id="logoutLink" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>إدارة المحتوى</h1>
+                    <p>قم بإدارة المشاريع والخدمات والإحصائيات</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                </div>
+            </header>
+
+            <!-- Projects Section -->
+            <section id="projects" class="section-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i> إدارة المشاريع</h2>
+                    <button class="btn btn-add-project" onclick="openProjectModal()">
+                        <i class="fas fa-plus"></i> إضافة مشروع جديد
+                    </button>
+                </div>
+
+                <div class="projects-list" id="projects-list">
+                    <!-- سيتم تحميل المشاريع هنا -->
+                </div>
+            </section>
+
+            <!-- Clients Section -->
+            <section id="clients" class="section-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> إدارة العملاء</h2>
+                    <button class="btn btn-add-project" onclick="openClientModal()">
+                        <i class="fas fa-plus"></i> إضافة عميل جديد
+                    </button>
+                </div>
+
+                <div class="clients-list" id="clients-list">
+                    <!-- سيتم تحميل العملاء هنا -->
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="section-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-cogs"></i> إدارة الخدمات</h2>
+                </div>
+
+                <div class="services-management">
+                    <div class="services-list" id="services-list">
+                        <!-- سيتم تحميل الخدمات هنا -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statistics" class="section-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> الإحصائيات</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>عدد المشاريع</h3>
+                        <p class="stat-number" id="projects-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>عدد الخدمات</h3>
+                        <p class="stat-number" id="services-count">6</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>المشاريع المكتملة</h3>
+                        <p class="stat-number">500+</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>العملاء السعداء</h3>
+                        <p class="stat-number">50+</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-sliders-h"></i> الإعدادات والبيانات العامة</h2>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="company">بيانات الشركة</button>
+                    <button class="tab-btn" data-tab="hero">قسم البطل (Hero)</button>
+                    <button class="tab-btn" data-tab="about">قسم عننا</button>
+                    <button class="tab-btn" data-tab="contact">بيانات التواصل</button>
+                </div>
+
+                <div id="company" class="tab-content active">
+                    <h3>بيانات الشركة</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>اسم الشركة</label>
+                            <input type="text" id="company-name" value="Writoverd">
+                        </div>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="company-email" value="hello@writoverd.com">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="tel" id="company-phone" value="+962 7 9629 0998">
+                        </div>
+                        <div class="form-group">
+                            <label>عنوان الشركة</label>
+                            <input type="text" id="company-address" value="شارع الابتكار 123، مدينة التقنية">
+                        </div>
+                        <button class="btn btn-save" onclick="saveSettings('company')">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+
+                <div id="hero" class="tab-content">
+                    <h3>قسم البطل (Hero Section)</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>عنوان البطل الرئيسي</label>
+                            <input type="text" id="hero-title" value="Writoverd - إدارة كاملة لوجودك الرقمي">
+                        </div>
+                        <div class="form-group">
+                            <label>نص وصف البطل</label>
+                            <textarea id="hero-description" rows="4">متخصصون في إدارة صفحات السوشيال ميديا وقنوات اليوتيوب وإنشاء المنصات التعليمية</textarea>
+                        </div>
+                        <button class="btn btn-save" onclick="saveSettings('hero')">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+
+                <div id="about" class="tab-content">
+                    <h3>قسم عننا</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>نص عننا الرئيسي</label>
+                            <textarea id="about-main-text" rows="4">Writoverd هي شركة رائدة متخصصة في إدارة وسائل التواصل الاجتماعي وقنوات اليوتيوب وإنشاء المنصات التعليمية، نساعد الأفراد والشركات على بناء حضور رقمي قوي وفعال.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>سنوات الخبرة</label>
+                            <input type="number" id="about-years" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>عدد المشاريع المكتملة</label>
+                            <input type="number" id="about-projects" value="500">
+                        </div>
+                        <div class="form-group">
+                            <label>حجم الفريق</label>
+                            <input type="number" id="about-team" value="50">
+                        </div>
+                        <button class="btn btn-save" onclick="saveSettings('about')">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+
+                <div id="contact" class="tab-content">
+                    <h3>بيانات التواصل</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>رابط WhatsApp</label>
+                            <input type="text" id="contact-whatsapp" value="https://wa.me/962796290998">
+                        </div>
+                        <div class="form-group">
+                            <label>حساب Facebook</label>
+                            <input type="text" id="contact-facebook" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>حساب Instagram</label>
+                            <input type="text" id="contact-instagram" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>حساب LinkedIn</label>
+                            <input type="text" id="contact-linkedin" value="">
+                        </div>
+                        <button class="btn btn-save" onclick="saveSettings('contact')">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة مشروع جديد</h2>
+                <button class="close-btn" onclick="closeProjectModal()">×</button>
+            </div>
+            <form id="projectForm" class="modal-form">
+                <div class="form-group">
+                    <label>اسم المشروع</label>
+                    <input type="text" id="project-title" placeholder="اسم المشروع" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="project-description" placeholder="وصف المشروع" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>فئة المشروع</label>
+                    <select id="project-category" required>
+                        <option value="">اختر الفئة</option>
+                        <option value="montage">المونتاج والفيديو</option>
+                        <option value="design">التصميم</option>
+                        <option value="education">المنصات التعليمية</option>
+                        <option value="social">إدارة السوشيال ميديا</option>
+                        <option value="seo">تحسين محركات البحث</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>أيقونة المشروع (Emoji أو رمز)</label>
+                    <input type="text" id="project-icon" placeholder="مثل: 🛒 أو 📊" value="📱">
+                </div>
+                <div class="form-group">
+                    <label>صورة الغلاف (رفع من الجهاز)</label>
+                    <input type="file" id="project-cover" accept="image/*" onchange="displayCoverPreview()">
+                    <small style="color: #64748b;">صيغ مقبولة: JPG, PNG, GIF, WebP</small>
+                </div>
+                <div class="form-group">
+                    <label>حجم صورة الغلاف</label>
+                    <select id="cover-size" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: inherit; width: 100%;">
+                        <option value="small">صغير (400x300px)</option>
+                        <option value="medium" selected>متوسط (800x600px)</option>
+                        <option value="large">كبير (1200x800px)</option>
+                        <option value="xlarge">كبير جداً (1600x1000px)</option>
+                    </select>
+                </div>
+                <div id="cover-preview" class="uploaded-files" style="display: none;">
+                    <img id="cover-preview-img" class="uploaded-file-preview" style="width: 100%; height: 150px;">
+                </div>
+                <div class="form-group">
+                    <label>صور المشروع (رفع من الجهاز)</label>
+                    <input type="file" id="project-images" accept="image/*" multiple onchange="displayImagesPreview()">
+                    <small style="color: #64748b;">يمكنك رفع أكثر من صورة واحدة</small>
+                    <div id="images-preview" class="uploaded-files-grid"></div>
+                </div>
+                <div class="form-group">
+                    <label>فيديو المشروع (رفع من الجهاز)</label>
+                    <input type="file" id="project-video" accept="video/*" onchange="displayVideoPreview()">
+                    <small style="color: #64748b;">صيغ مقبولة: MP4, WebM, OGG</small>
+                    <div id="video-preview" class="uploaded-files" style="display: none;">
+                        <video id="video-preview-player" style="width: 100%; max-height: 200px; border-radius: 6px;" controls></video>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeProjectModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-save">حفظ المشروع</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Client Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة عميل جديد</h2>
+                <button class="close-btn" onclick="closeClientModal()">×</button>
+            </div>
+            <form id="clientForm" class="modal-form">
+                <div class="form-group">
+                    <label>اسم العميل</label>
+                    <input type="text" id="client-name" placeholder="اسم الشركة أو الفرد" required>
+                </div>
+                <div class="form-group">
+                    <label>رابط اللوجو (URL)</label>
+                    <input type="url" id="client-logo" placeholder="https://example.com/logo.png">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="client-email" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="client-phone" placeholder="+966 00 0000 0000">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeClientModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-save">حفظ العميل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Client Modal -->
+    <div id="editClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل العميل</h2>
+                <button class="close-btn" onclick="closeEditClientModal()">×</button>
+            </div>
+            <form id="editClientForm" class="modal-form">
+                <div class="form-group">
+                    <label>اسم العميل</label>
+                    <input type="text" id="edit-client-name" placeholder="اسم الشركة أو الفرد" required>
+                </div>
+                <div class="form-group">
+                    <label>رابط اللوجو (URL)</label>
+                    <input type="url" id="edit-client-logo" placeholder="https://example.com/logo.png">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="edit-client-email" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="edit-client-phone" placeholder="+966 00 0000 0000">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeEditClientModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-save">تحديث العميل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل المشروع</h2>
+                <button class="close-btn" onclick="closeEditModal()">×</button>
+            </div>
+            <form id="editForm" class="modal-form">
+                <div class="form-group">
+                    <label>اسم المشروع</label>
+                    <input type="text" id="edit-project-title" placeholder="اسم المشروع" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="edit-project-description" placeholder="وصف المشروع" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>فئة المشروع</label>
+                    <select id="edit-project-category" required>
+                        <option value="Web Development">تطوير الويب</option>
+                        <option value="Mobile App">تطبيق جوال</option>
+                        <option value="E-Commerce">التجارة الإلكترونية</option>
+                        <option value="Data Analytics">تحليل البيانات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>أيقونة المشروع</label>
+                    <input type="text" id="edit-project-icon" placeholder="مثل: 🛒" value="📱">
+                </div>
+                <div class="form-group">
+                    <label>حجم صورة الغلاف</label>
+                    <select id="edit-cover-size" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: inherit; width: 100%;">
+                        <option value="small">صغير (400x300px)</option>
+                        <option value="medium" selected>متوسط (800x600px)</option>
+                        <option value="large">كبير (1200x800px)</option>
+                        <option value="xlarge">كبير جداً (1600x1000px)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeEditModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-save">تحديث المشروع</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        if (sessionStorage.getItem('dashboardAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('logoutLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            logout();
+        });
+
+        function logout() {
+            sessionStorage.removeItem('dashboardAuth');
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
